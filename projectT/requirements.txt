@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+sqlmodel
+psycopg2-binary
+boto3
+python-multipart
+python-jose[cryptography]
+bcrypt
+slowapi
+jinja2
+python-dotenv
+pydantic-settings
+pytest
+httpx

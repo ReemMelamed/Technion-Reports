@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Submit a report{% endblock %}
+{% block content %}
+<form action="/api/reports" method="post" enctype="multipart/form-data">
+  <div>
+    <label>Event Date:</label>
+    <input type="date" name="event_date" required>
+  </div>
+  <div>
+    <label>Course:</label>
+    <input type="text" name="course" required pattern="\d{8}" title="Enter 8-digit course number">
+  </div>
+  <div>
+    <label>Lecturer:</label>
+    <input type="text" name="lecturer_name" required>
+  </div>
+  <div>
+    <label>Description:</label>
+    <textarea name="description" required minlength="10"></textarea>
+  </div>
+  <div>
+    <label>Nickname:</label>
+    <input type="text" name="nickname" placeholder="e.g., Student123" required />
+  </div>
+  <div>
+    <label>Evidence (optional):</label>
+    <input type="file" name="evidence">
+  </div>
+  <button type="submit">Submit Report</button>
+</form>
+{% endblock %}

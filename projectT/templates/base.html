@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Technion Reports{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#1f2937">
+  {% block head %}{% endblock %}
+  <script>
+    // Ensure every link (except home/root) opens in a new tab
+    document.addEventListener('DOMContentLoaded', function() {
+      const links = document.querySelectorAll('a[href]');
+      links.forEach(a => {
+        const href = a.getAttribute('href') || '';
+        if (!href || href.startsWith('#')) return; // in-page anchor
+        if (a.classList.contains('no-newtab')) return; // explicit opt-out (brand/home)
+        const isRoot = href === '/' || href === window.location.origin || href === window.location.origin + '/';
+        if (isRoot) return; // home page
+        a.setAttribute('target', '_blank');
+        const relParts = (a.getAttribute('rel') || '').split(/\s+/).filter(Boolean);
+        if (!relParts.includes('noopener')) relParts.push('noopener');
+        if (!relParts.includes('noreferrer')) relParts.push('noreferrer');
+        a.setAttribute('rel', relParts.join(' '));
+      });
+    });
+  </script>
+  </head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand no-newtab" href="/">Technion Reports</a>
+      <nav class="nav-links">
+        <a href="/reports/new">New report</a>
+        <a class="no-newtab" href="/courses">Courses</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+  {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <small>Internal accountability tool for Technion students and staff. Use responsibly.</small>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Privacy & Anonymity{% endblock %}
+{% block content %}
+<h2>Privacy & Anonymity</h2>
+<p>We take your privacy seriously. This platform is designed for internal accountability only.</p>
+
+<h3>What we collect</h3>
+<ul>
+  <li>Report details (course number, event date, description, optional lecturer name).</li>
+  <li>We do not collect reporter contact details. You may provide a non-identifying nickname which is stored as-is.</li>
+</ul>
+
+<h3>Anonymity options</h3>
+<ul>
+  <li>All submissions are stored as anonymous. Reporter contact is not collected.</li>
+</ul>
+
+<h3>Data handling</h3>
+<ul>
+  <li>No public exposure of reporter identities. Course and report content may be aggregated for students.</li>
+  <li>Access is limited to authorized staff. Admin actions are subject to audit logging.</li>
+  <li>Evidence files (if enabled) are stored in S3-compatible storage with restricted access.</li>
+</ul>
+
+<p class="muted">If you have questions about privacy or want a report removed, please contact the administrators.</p>
+{% endblock %}

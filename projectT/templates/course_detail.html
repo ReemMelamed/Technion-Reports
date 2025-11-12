@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{{ course_name or 'Course ' ~ course }} | Reports{% endblock %}
+{% block content %}
+<h2>
+  {% if course_name %}{{ course_name }} ({{ course }}){% else %}Course {{ course }}{% endif %}
+</h2>
+<p>Total reports: {{ count }}</p>
+<ul>
+  {% for r in reports %}
+    <li>
+      <strong>{{ r.event_date }}</strong><br/>
+      <span>{{ r.description }}</span><br/>
+      <small>Anonymity: {{ r.anonymity_level }}</small><br/>
+      {% if r.lecturer_name %}<small>Lecturer: {{ r.lecturer_name }}</small>{% endif %}
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

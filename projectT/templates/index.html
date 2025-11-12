@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Home · Technion Reports{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Speak up. Keep classes fair.</h1>
+    <p>
+      Submit confidential reports about political pressure and explore course‑level trends.
+    </p>
+    <div class="hero-actions">
+  <a class="btn primary" href="/reports/new">Submit a report</a>
+  <a class="btn ghost no-newtab" href="/courses">Browse courses</a>
+    </div>
+  </div>
+</section>
+
+<section class="cards">
+  <a class="card" href="/reports/new">
+    <div class="card-icon">📝</div>
+    <div class="card-body">
+      <h3>New report</h3>
+      <p>Quick form with anonymity options. Evidence optional.</p>
+    </div>
+  </a>
+  <a class="card no-newtab" href="/courses">
+    <div class="card-icon">📚</div>
+    <div class="card-body">
+      <h3>Course reports</h3>
+      <p>Search by 8-digit course number and see related reports.</p>
+    </div>
+  </a>
+  <a class="card" href="/privacy">
+    <div class="card-icon">🔐</div>
+    <div class="card-body">
+      <h3>Privacy & ethics</h3>
+      <p>Learn how we protect identities and use data responsibly.</p>
+    </div>
+  </a>
+</section>
+{% endblock %}
